@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Privacy Policy · Copyshape</title>
-  <meta name="description" content="Copyshape doesn't collect any data. Text is read on your Mac and stays there.">
+  <meta name="description" content="Copyshape processes screen captures locally on your Mac. Learn about screen recording permission, data use, sharing and retention.">
   <link rel="icon" href="icon.png">
   <link rel="stylesheet" href="style.css">
 </head>
@@ -19,29 +19,38 @@
   <main class="wrap">
     <p class="eyebrow">Privacy Policy</p>
     <h1>Your screen stays on your Mac.</h1>
-    <p class="updated">Last updated November 22, 2026 · Applies to Copyshape for Mac 1.0.1 and later, and this website</p>
+    <p class="updated">Last updated December 9, 2026 · Applies to Copyshape for Mac 1.0.1 and later, and this website</p>
 
     <div class="card highlight">
       <span class="icon">🔒</span>
-      <p><strong>The Copyshape app doesn't collect any data.</strong>No accounts, no analytics, no ads, no tracking. The app never sends what you capture anywhere.</p>
+      <p><strong>Copyshape does not collect or upload your screen content.</strong> No accounts, no analytics, no ads, no tracking. Your captures are processed locally on your Mac.</p>
     </div>
 
-    <h2>What happens when you capture</h2>
-    <ul>
-      <li>When you press the shortcut and draw a box, Copyshape takes one image of <em>only that box</em>, using macOS ScreenCaptureKit. It never records your screen in the background.</li>
-      <li>The text in that image is read on your Mac by Apple's built-in Vision framework. The image is not saved and is discarded as soon as the text is read.</li>
-      <li>The text is placed on your clipboard, where you paste it. Copyshape doesn't keep a copy.</li>
-    </ul>
+    <h2 id="screen-capture">Screen Capture and On-Device Processing</h2>
+    <p>Copyshape uses macOS ScreenCaptureKit to capture a single still image of a screen region explicitly selected by the user. You can draw a rectangular region, select the screen area corresponding to a window, or repeat a previously selected capture region using the app's shortcuts or menu commands.</p>
+    <p>Every screen capture requires an explicit user action. Copyshape does not continuously record the screen, monitor screen activity in the background, or record microphone or system audio.</p>
+    <p>To select the requested region and check permission, Copyshape may access local display, application and window information, such as window bounds and process identifiers. This information is used locally to determine the capture area and exclude Copyshape's own windows; it is not uploaded or retained as a window history.</p>
+    <p>Captured images are processed entirely on your Mac using Apple's Vision framework and Copyshape's local formatting engine. Processing includes optical character recognition (OCR), text layout and structure recognition, recovery of emoji and checkboxes, and QR code or barcode recognition. The content may include any visible information within the selected region.</p>
 
-    <h2>Screen Recording permission</h2>
-    <p>macOS calls reading pixels on screen "Screen Recording", so Copyshape asks for that permission. It uses it only for the box you draw, only when you ask. You can turn it off any time in System Settings ▸ Privacy &amp; Security ▸ Screen &amp; System Audio Recording.</p>
+    <h2 id="data-use-retention">Data Use, Sharing and Retention</h2>
+    <p>Screen capture data is used exclusively to recognize, format, preview and copy content at the user's request. Output may include plain text, Markdown, HTML, CSV or tab-separated text, depending on the content and selected format.</p>
+    <p>Captured images are processed temporarily in memory and are not saved to disk by the production application.</p>
+    <p>The most recent recognized and formatted result may remain temporarily in application memory to support previewing and switching output formats. It is replaced by a subsequent successful capture or released when the application terminates. The previous capture region may also remain in memory for repeat capture.</p>
+    <p>Copyshape places recognized content on the macOS system clipboard. Clipboard contents may remain available after the application closes and may be accessed by other applications or synced by operating system features, depending on your settings. Copyshape does not control those applications or system features.</p>
+    <p>Copyshape does not maintain a persistent capture history. Captured images and recognized content are not uploaded to our servers, cloud AI providers, analytics services, advertisers or other third parties. They are not used for advertising, tracking, profiling or AI model training. No future use of screen capture data beyond the functionality described here is planned for this version.</p>
+    <p>If a recognized QR code contains a web link, you may explicitly choose to open it using the system's default handler. The destination service may receive the URL and other information according to its own privacy policy. Copyshape does not open these links automatically.</p>
+
+    <h2 id="screen-recording-permission">Screen Recording Permission and User Control</h2>
+    <p>macOS calls reading pixels on screen "Screen Recording". Copyshape explains the purpose of this permission during onboarding and requests authorization through the native macOS permission system. Permission is required for the user-initiated screen capture features described above.</p>
+    <p>You can revoke permission at any time in System Settings ▸ Privacy &amp; Security ▸ Screen &amp; System Audio Recording (the exact label may vary by macOS version). Revoking permission prevents further captures. You can release the application's temporary capture data by quitting Copyshape and remove clipboard content by replacing or clearing the system clipboard.</p>
 
     <h2>What's stored on your Mac</h2>
     <ul>
       <li>Your settings, such as shortcuts, default copy format and popup position.</li>
-      <li>On the free plan, a count of today's formatted captures, kept in your Mac's Keychain so the daily limit works.</li>
+      <li>On the free plan, the date and number of formatted captures, stored in UserDefaults and mirrored in your Mac's Keychain so the daily limit works. The counter contains no captured content and may survive app reinstallation.</li>
+      <li>Local technical diagnostics, such as capture success or failure, content type, line and block counts, processing time and recognition confidence, may be recorded in macOS system logs. These are not uploaded by Copyshape and are retained according to macOS logging behavior.</li>
     </ul>
-    <p>This stays on your Mac. Deleting the app removes its settings.</p>
+    <p>Copyshape does not store captured images or extracted content in a persistent database or capture history.</p>
 
     <h2>Purchases</h2>
     <p>Copyshape Pro is bought through the Mac App Store. Apple handles the payment; Copyshape never sees your payment details, name or email. The app checks your purchase on your Mac with Apple's StoreKit.</p>
