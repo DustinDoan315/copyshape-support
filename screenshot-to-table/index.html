@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' blob: data:; object-src 'none'; form-action 'none'; base-uri 'none'">
+<title>Free Screenshot to Table Converter for Excel, CSV & Markdown | Copyshape</title>
+<meta name="description" content="Paste or drop a screenshot to extract a table. Edit cells, copy to Excel, Numbers or Google Sheets, and export CSV or Markdown. Free, with local image processing.">
+<link rel="canonical" href="https://dustindoan315.github.io/copyshape-support/screenshot-to-table/">
+<meta property="og:title" content="Free Screenshot to Table Converter for Excel, CSV & Markdown | Copyshape"><meta property="og:description" content="Paste or drop a screenshot to extract a table. Edit cells, copy to Excel, Numbers or Google Sheets, and export CSV or Markdown. Free, with local image processing.">
+<meta property="og:url" content="https://dustindoan315.github.io/copyshape-support/screenshot-to-table/"><meta property="og:image" content="https://dustindoan315.github.io/copyshape-support/icon.png">
+<link rel="icon" href="../icon.png"><link rel="stylesheet" href="../capture-guides.css"><link rel="stylesheet" href="tool.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Copyshape Screenshot to Table", "url": "https://dustindoan315.github.io/copyshape-support/screenshot-to-table/", "description": "Paste or drop a screenshot to extract a table. Edit cells, copy to Excel, Numbers or Google Sheets, and export CSV or Markdown. Free, with local image processing.", "operatingSystem": "Any", "applicationCategory": "UtilitiesApplication", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}</script><script type="module" src="tool.js"></script>
+</head>
+<body class="st-page">
+<header class="top"><div class="wrap"><a href="../" class="brand"><img src="../icon.png" alt="">Copyshape</a><a class="btn primary small" href="https://apps.apple.com/app/copyshape-copy-screen-text/id6835788887">Get for Mac</a></div></header>
+<main class="wrap">
+<section id="converter" aria-labelledby="st-title">
+  <div class="st-heading">
+    <div><div class="st-eyebrow">FREE BROWSER TOOL</div>
+      <h1 id="st-title">Screenshot to table</h1>
+      <p>Extract editable cells for Excel, Numbers, Google Sheets or Markdown.</p>
+    </div>
+    <label class="st-language">Text language
+      <select id="st-lang"><option value="eng">English</option><option value="vie">Tiếng Việt</option></select>
+    </label>
+  </div>
+  <div class="st-box">
+    <div id="st-start" class="st-split">
+      <div class="st-drop">
+        <svg width="60" height="52" viewBox="0 0 60 52" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round">
+          <rect x="6" y="8" width="40" height="32" rx="6" transform="rotate(-10 26 24)" fill="var(--accent-soft)" stroke-opacity=".45"/>
+          <rect x="13" y="13" width="42" height="34" rx="6" fill="var(--surface)"/><circle cx="25" cy="24" r="3"/>
+          <path d="m14 40 10-8 7 5 11-12 12 13"/>
+        </svg>
+        <h3>Drop a screenshot here</h3>
+        <p>or press <kbd id="st-key">Ctrl + V</kbd> to paste</p>
+        <button class="btn primary" id="st-pick" disabled>Choose image</button>
+        <input hidden type="file" id="st-file" accept="image/png,image/jpeg,image/webp">
+        <small>PNG, JPEG or WebP · up to 15 MB</small>
+      </div>
+      <div class="st-sample">
+        <div class="st-line"><strong>Sample screenshot</strong><span>Office order</span></div>
+        <canvas id="st-sample" width="1200" height="502" aria-label="Office order with four columns and three products" role="img"></canvas>
+        <button class="btn ghost" id="st-try" disabled>Convert sample <span aria-hidden="true">→</span></button>
+      </div>
+    </div>
+    <noscript>Enable JavaScript to read a table in your browser.</noscript>
+    <div id="st-progress" hidden>
+      <div class="st-spin"></div><strong role="status" id="st-step"></strong>
+      <p>The first conversion downloads the reader and language data.</p>
+      <button class="btn ghost small" id="st-cancel">Cancel</button>
+    </div>
+    <div id="st-result" hidden>
+      <div class="st-line"><strong id="st-info"></strong><button class="btn ghost small" id="st-clear">New image</button></div>
+      <div class="st-preview" id="st-preview">
+        <div class="st-photo" id="st-photo"><canvas id="st-source" role="img" aria-label="Source screenshot"></canvas><div id="st-lines"></div></div>
+      </div>
+      <div class="st-line st-adjust"><button class="btn ghost small" id="st-adjust" aria-pressed="false">Adjust columns</button><button class="btn ghost small" id="st-add" hidden>Add divider</button><p id="st-help"></p></div>
+      <div class="st-sheet" tabindex="0" role="region" aria-label="Editable table"><table id="st-table"></table></div>
+      <div class="st-actions">
+        <button class="btn primary" id="st-copy">Copy for Excel</button>
+        <button class="btn ghost" id="st-csv">Download CSV</button>
+        <button class="btn ghost" id="st-md">Copy Markdown</button>
+        <button class="btn ghost small" id="st-undo">Reset table</button>
+      </div>
+      <p class="st-note">Paste into a blank cell in Excel, Numbers or Google Sheets. Markdown uses the first row as headings.</p>
+      <textarea id="st-manual" hidden readonly rows="5" aria-label="Select and copy output"></textarea>
+    </div>
+    <div id="st-message" role="status" aria-live="polite"></div>
+    <div class="st-foot"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="5" y="10" width="14" height="11" rx="3"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>Your image stays in this browser. No account required.</div>
+  </div>
+  <div class="st-bottom"><span>On a Mac? Capture a table directly from your screen with <kbd>⌥⇧C</kbd>.</span>
+    <a href="https://apps.apple.com/app/copyshape-copy-screen-text/id6835788887">Get Copyshape for Mac →</a>
+  </div>
+  <noscript>Use the Mac app to capture a table directly.</noscript>
+</section>
+
+<section class="st-faq">
+<h2>Getting a clean table</h2>
+<details open><summary>Which images work best?</summary><p>Use a straight, sharp screenshot of one table. Crop out menus, charts, titles and totals outside the grid. Choose the text language before selecting your image. See the <a href="../screenshot-to-excel-mac/">Excel example</a> for a quick way to check your numbers.</p></details>
+<details><summary>What if the columns are wrong?</summary><p>Choose Adjust columns, then click the image between columns to add a divider. Click an existing divider to remove it. Review the cells before exporting. Wrapped text, merged cells, handwriting and very small type can confuse recognition.</p></details>
+<details><summary>Can I use a PDF?</summary><p>Take a screenshot of the table in your PDF viewer. For repeated layouts, the <a href="../scanned-pdf-table-mac/">Mac app can capture the same area again</a> with Option–Shift–R.</p></details>
+<details><summary>Where does my screenshot go?</summary><p>Your browser downloads the <a href="ocr/NOTICE.txt">OCR engine and language files</a> from this site and reads the image locally. The tool keeps no history. New image clears the current table. Anything you copy or download remains on your device or clipboard.</p></details>
+</section>
+</main><footer class="wrap st-links"><a href="../">Copyshape for Mac</a><a href="../#guides">Guides</a><a href="../support">Support</a><a href="../privacy">Privacy</a></footer></body></html>

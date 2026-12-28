@@ -296,7 +296,7 @@ footer .wrap { display: flex; align-items: center; flex-wrap: wrap; gap: 12px; j
 footer a { color: var(--muted); }
 
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .marquee.scanning .sweep, .result.pop { animation: none; } .btn { transition: none; } }
-@media(max-width:840px){nav.links{display:none}header.top .btn{margin-left:auto}}
+@media(max-width:930px){nav.links{display:none}header.top .btn{margin-left:auto}}
 .guide-links{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:14px}
 .guide-links a{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:20px;border:1px solid var(--line);border-radius:14px;background:var(--surface);color:var(--ink);font-weight:600;text-decoration:none}
 .guide-links a:hover{border-color:var(--accent)}.guide-links span{color:var(--accent)}
@@ -308,13 +308,15 @@ footer a { color: var(--muted); }
 <meta property="og:description" content="Draw a box around a table in a screenshot, scanned PDF or paused video. Paste it into Excel, Numbers or Google Sheets. Everything runs on your Mac.">
 <meta property="og:image" content="https://dustindoan315.github.io/copyshape-support/icon.png">
 <style>[hidden]{display:none!important}body{margin:0}img{max-width:100%}:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}</style>
+<link rel="stylesheet" href="screenshot-to-table/tool.css">
+<script type="module" src="screenshot-to-table/tool.js"></script>
 </head>
 <body>
 <header class="top">
   <div class="wrap">
     <a class="brand" href="#top"><img src="icon.png" alt=""><span>Copyshape</span></a>
     <nav class="links" aria-label="Sections">
-      <a href="#demo">Try it</a><a href="#features">Features</a><a href="#open-source">Open source</a><a href="#pricing">Pricing</a><a href="#guides">Guides</a><a href="https://github.com/DustinDoan315/copyshape" aria-label="Copyshape on GitHub" title="Copyshape on GitHub"><svg width="18" height="18" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg></a>
+      <a href="#converter">Free converter</a><a href="#features">Features</a><a href="#open-source">Open source</a><a href="#pricing">Pricing</a><a href="#guides">Guides</a><a href="https://github.com/DustinDoan315/copyshape" aria-label="Copyshape on GitHub" title="Copyshape on GitHub"><svg width="18" height="18" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg></a>
     </nav>
     <a class="btn primary small" href="https://apps.apple.com/app/copyshape-copy-screen-text/id6835788887">Get for Mac</a>
   </div>
@@ -329,7 +331,7 @@ footer a { color: var(--muted); }
         <p class="lede">Draw a box around a table in a screenshot, scanned PDF or paused video. Paste it into Excel, Numbers or Google Sheets. Everything runs on your Mac.</p>
         <div class="cta-row">
           <a class="btn primary" href="https://apps.apple.com/app/copyshape-copy-screen-text/id6835788887">Get free on the Mac App Store</a>
-          <a class="btn ghost" href="#demo">Try the demo</a>
+          <a class="btn ghost" href="#converter">Convert a screenshot free</a>
           <span class="keys"><kbd>⌥⇧C</kbd><span>→</span>draw a box<span>→</span><kbd>⌘V</kbd></span>
         </div>
       </div>
@@ -373,12 +375,74 @@ footer a { color: var(--muted); }
             <button class="chip" data-sample="code" aria-pressed="false">Code</button>
             <button class="chip" data-sample="qr" aria-pressed="false">QR code</button>
           </div>
-          <p>Try a sample below. Drag to practice selecting an area, then copy the sample result.</p>
+          <p>Drag to try a sample, or <a href="#converter">convert your own screenshot</a>.</p>
         </div>
       </div>
     </div>
   </section>
 
+  <div class="wrap">
+<section id="converter" aria-labelledby="st-title">
+  <div class="st-heading">
+    <div><div class="st-eyebrow">FREE BROWSER TOOL</div>
+      <h2 id="st-title">Screenshot to table</h2>
+      <p>Extract editable cells for Excel, Numbers, Google Sheets or Markdown.</p>
+    </div>
+    <label class="st-language">Text language
+      <select id="st-lang"><option value="eng">English</option><option value="vie">Tiếng Việt</option></select>
+    </label>
+  </div>
+  <div class="st-box">
+    <div id="st-start" class="st-split">
+      <div class="st-drop">
+        <svg width="60" height="52" viewBox="0 0 60 52" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round">
+          <rect x="6" y="8" width="40" height="32" rx="6" transform="rotate(-10 26 24)" fill="var(--accent-soft)" stroke-opacity=".45"/>
+          <rect x="13" y="13" width="42" height="34" rx="6" fill="var(--surface)"/><circle cx="25" cy="24" r="3"/>
+          <path d="m14 40 10-8 7 5 11-12 12 13"/>
+        </svg>
+        <h3>Drop a screenshot here</h3>
+        <p>or press <kbd id="st-key">Ctrl + V</kbd> to paste</p>
+        <button class="btn primary" id="st-pick" disabled>Choose image</button>
+        <input hidden type="file" id="st-file" accept="image/png,image/jpeg,image/webp">
+        <small>PNG, JPEG or WebP · up to 15 MB</small>
+      </div>
+      <div class="st-sample">
+        <div class="st-line"><strong>Sample screenshot</strong><span>Office order</span></div>
+        <canvas id="st-sample" width="1200" height="502" aria-label="Office order with four columns and three products" role="img"></canvas>
+        <button class="btn ghost" id="st-try" disabled>Convert sample <span aria-hidden="true">→</span></button>
+      </div>
+    </div>
+    <noscript>Enable JavaScript to read a table in your browser.</noscript>
+    <div id="st-progress" hidden>
+      <div class="st-spin"></div><strong role="status" id="st-step"></strong>
+      <p>The first conversion downloads the reader and language data.</p>
+      <button class="btn ghost small" id="st-cancel">Cancel</button>
+    </div>
+    <div id="st-result" hidden>
+      <div class="st-line"><strong id="st-info"></strong><button class="btn ghost small" id="st-clear">New image</button></div>
+      <div class="st-preview" id="st-preview">
+        <div class="st-photo" id="st-photo"><canvas id="st-source" role="img" aria-label="Source screenshot"></canvas><div id="st-lines"></div></div>
+      </div>
+      <div class="st-line st-adjust"><button class="btn ghost small" id="st-adjust" aria-pressed="false">Adjust columns</button><button class="btn ghost small" id="st-add" hidden>Add divider</button><p id="st-help"></p></div>
+      <div class="st-sheet" tabindex="0" role="region" aria-label="Editable table"><table id="st-table"></table></div>
+      <div class="st-actions">
+        <button class="btn primary" id="st-copy">Copy for Excel</button>
+        <button class="btn ghost" id="st-csv">Download CSV</button>
+        <button class="btn ghost" id="st-md">Copy Markdown</button>
+        <button class="btn ghost small" id="st-undo">Reset table</button>
+      </div>
+      <p class="st-note">Paste into a blank cell in Excel, Numbers or Google Sheets. Markdown uses the first row as headings.</p>
+      <textarea id="st-manual" hidden readonly rows="5" aria-label="Select and copy output"></textarea>
+    </div>
+    <div id="st-message" role="status" aria-live="polite"></div>
+    <div class="st-foot"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="5" y="10" width="14" height="11" rx="3"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>Your image stays in this browser. No account required.</div>
+  </div>
+  <div class="st-bottom"><span>On a Mac? Capture a table directly from your screen with <kbd>⌥⇧C</kbd>.</span>
+    <a href="https://apps.apple.com/app/copyshape-copy-screen-text/id6835788887">Get Copyshape for Mac →</a><a href="screenshot-to-table/">Open converter in its own page →</a>
+  </div>
+  <noscript>Use the Mac app to capture a table directly.</noscript>
+</section>
+  </div>
   <section class="band" id="features">
     <div class="wrap">
       <div class="sec-head">
@@ -503,7 +567,7 @@ footer a { color: var(--muted); }
   <section class="band" id="guides" style="padding-bottom:0">
     <div class="wrap">
       <div class="sec-head"><h2>Try a capture workflow</h2><p>Pick a guide and use the sample image to test Copyshape on your Mac.</p></div>
-      <div class="guide-links"><a href="screenshot-to-excel-mac/">Screenshot to Excel <span aria-hidden="true">↗</span></a><a href="copy-code-from-youtube-mac/">Code from YouTube <span aria-hidden="true">↗</span></a><a href="scanned-pdf-table-mac/">Tables from scanned PDFs <span aria-hidden="true">↗</span></a><a href="textsniper-alternative-mac/">TextSniper alternative <span aria-hidden="true">↗</span></a><a href="copy-text-from-image-offline-mac/">Offline image to text <span aria-hidden="true">↗</span></a></div>
+      <div class="guide-links"><a href="screenshot-to-table/">Free screenshot converter <span aria-hidden="true">↗</span></a><a href="screenshot-to-excel-mac/">Screenshot to Excel <span aria-hidden="true">↗</span></a><a href="copy-code-from-youtube-mac/">Code from YouTube <span aria-hidden="true">↗</span></a><a href="scanned-pdf-table-mac/">Tables from scanned PDFs <span aria-hidden="true">↗</span></a><a href="textsniper-alternative-mac/">TextSniper alternative <span aria-hidden="true">↗</span></a><a href="copy-text-from-image-offline-mac/">Offline image to text <span aria-hidden="true">↗</span></a></div>
     </div>
   </section>
   <section class="band" id="faq">
@@ -525,7 +589,7 @@ footer a { color: var(--muted); }
   </div>
 </footer>
 
-<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script src="qrcode.min.js"></script>
 <script>
 (() => {
   const SITE = "https://dustindoan315.github.io/copyshape-support/";
