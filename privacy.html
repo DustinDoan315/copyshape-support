@@ -19,11 +19,11 @@
   <main class="wrap">
     <p class="eyebrow">Privacy Policy</p>
     <h1>Your screen stays on your Mac.</h1>
-    <p class="updated">Last updated December 9, 2026 · Applies to Copyshape for Mac 1.0.1 and later, and this website</p>
+    <p class="updated">Last updated December 30, 2026 · Applies to Copyshape for Mac 1.0.1 and later, and this website</p>
 
     <div class="card highlight">
       <span class="icon">🔒</span>
-      <p><strong>Copyshape does not collect or upload your screen content.</strong> No accounts, no analytics, no ads, no tracking. Your captures are processed locally on your Mac.</p>
+      <p><strong>Copyshape does not collect or upload your screen content.</strong> No accounts, ads or cross-app tracking. Optional usage analytics are off by default. Your captures are processed locally on your Mac.</p>
     </div>
 
     <h2 id="screen-capture">Screen Capture and On-Device Processing</h2>
@@ -35,8 +35,9 @@
     <h2 id="data-use-retention">Data Use, Sharing and Retention</h2>
     <p>Screen capture data is used exclusively to recognize, format, preview and copy content at the user's request. Output may include plain text, Markdown, HTML, CSV or tab-separated text, depending on the content and selected format.</p>
     <p>Captured images are processed temporarily in memory and are not saved to disk by the production application.</p>
-    <p>The most recent recognized and formatted result may remain temporarily in application memory to support previewing and switching output formats. It is replaced by a subsequent successful capture or released when the application terminates. The previous capture region may also remain in memory for repeat capture.</p>
+    <p>Up to 20 recent recognized results may remain temporarily in application memory, so you can preview them, switch output formats and copy them again. They are never written to disk. They are released when you choose Clear Recent Captures or quit Copyshape. If you turn off “Keep recent captures” in Settings, only the most recent result is kept. Versions before 1.1.0 always keep only the most recent result. The previous capture region may also remain in memory for repeat capture.</p>
     <p>Copyshape places recognized content on the macOS system clipboard. Clipboard contents may remain available after the application closes and may be accessed by other applications or synced by operating system features, depending on your settings. Copyshape does not control those applications or system features.</p>
+    <p>When you choose Save as CSV, Copyshape writes the table to the file and folder you pick, and nowhere else.</p>
     <p>Copyshape does not maintain a persistent capture history. Captured images and recognized content are not uploaded to our servers, cloud AI providers, analytics services, advertisers or other third parties. They are not used for advertising, tracking, profiling or AI model training. No future use of screen capture data beyond the functionality described here is planned for this version.</p>
     <p>If a recognized QR code contains a web link, you may explicitly choose to open it using the system's default handler. The destination service may receive the URL and other information according to its own privacy policy. Copyshape does not open these links automatically.</p>
 
@@ -55,6 +56,11 @@
     <h2>Purchases</h2>
     <p>Copyshape Pro is bought through the Mac App Store. Apple handles the payment; Copyshape never sees your payment details, name or email. The app checks your purchase on your Mac with Apple's StoreKit.</p>
 
+    <h2>Optional usage analytics</h2>
+    <p>In versions with “Share optional usage analytics”, you can opt in during setup or in Settings. This is off by default. We use it to understand how often the free limit leads to a Pro upgrade.</p>
+    <p>Copyshape sends a random ID that changes each local day, flags for reaching five formatted captures, opening the Pro window, clicking upgrade and completing a verified Pro purchase, and progress through those steps. It sends no screen content, clipboard text, Apple account, transaction ID or persistent device identifier.</p>
+    <p>Our endpoint runs on Vercel and stores these records with Supabase. Like other web services, hosting infrastructure processes network information such as IP addresses. Our analytics table stores the first receipt time and daily reports only. The dashboard uses a rolling 30-day window. Records older than 31 days are cleared on the next accepted reporting cycle. Turning sharing off clears pending local reports and stops future sharing. It does not erase previously received reports.</p>
+
     <h2>Launch list on this website</h2>
     <p>This is separate from the app. If you join the launch list on this website, we collect:</p>
     <ul>
@@ -69,7 +75,7 @@
     <p>If you choose to share analytics with app developers in macOS settings, Apple may send anonymous crash reports. These contain technical details about the crash, not your captures.</p>
 
     <h2>Children</h2>
-    <p>The app doesn't collect data from anyone, including children. The launch list is not meant for children under 13.</p>
+    <p>The app is not directed at children. The launch list is not meant for children under 13.</p>
 
     <h2>Changes</h2>
     <p>If this policy changes, the new version will be posted on this page with a new date. If a future feature ever needs to send data (for example, an optional cloud mode), it will be off by default and explained here first.</p>
